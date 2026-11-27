@@ -9,7 +9,7 @@
     var q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "th") localStorage.setItem(KEY, q);
     lang = localStorage.getItem(KEY) === "en" ? "en" : "th";
-  } catch (e) {}
+  } catch { /* storage blocked: Thai stays the default */ }
   window.LANG = lang;
   window.LOCALE = lang === "en" ? "en-GB" : "th-TH";
   window.T = function (th, en) { return lang === "en" && en != null ? en : th; };
@@ -31,7 +31,7 @@
     b.setAttribute("aria-label", lang === "en" ? "เปลี่ยนเป็นภาษาไทย" : "Switch to English");
     b.innerHTML = lang === "en" ? "<b>EN</b><span>TH</span>" : "<b>TH</b><span>EN</span>";
     b.addEventListener("click", function () {
-      try { localStorage.setItem(KEY, lang === "en" ? "th" : "en"); } catch (e) {}
+      try { localStorage.setItem(KEY, lang === "en" ? "th" : "en"); } catch { /* storage blocked: Thai stays the default */ }
       var u = new URL(location.href); u.searchParams.delete("lang");
       location.replace(u.toString());
     });

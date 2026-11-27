@@ -1,5 +1,6 @@
+/* global round, roster, standings, mine, isEarly, capTotal, photoData, API, FIREBASE, LV, T, LOCALE, toast */
 // "ศุกร์นี้ฉันไป!" story card (1080x1920), drawn on the device from public data only.
-// Uses the sign-up page's globals: round, roster, standings(), mine(), isEarly(), capTotal(), photoData, API, FIREBASE, LV, T, LANG, LOCALE.
+// Uses the sign-up page's globals: round, roster, standings(), mine(), isEarly(), capTotal(), photoData, API, FIREBASE, LV, T, LOCALE.
 (function () {
   const W = 1080, H = 1920;
   const FONT = '"Noto Sans Thai","Leelawadee UI",Tahoma,sans-serif';
@@ -29,7 +30,7 @@
     try {
       const sample = "กขคงจฉชซญฎฐดตถทธนบปผพฟภมยรลวศษสหฬอฮะาิีึืุูเแโใไ่้๊๋์ัำ็" + (my?.name || "") + "ศุกร์นี้ฉันไปมาตีด้วยกันลงชื่อที่";
       await Promise.race([Promise.all(["700", "800", "900"].map((w) => document.fonts.load(`${w} 40px "Noto Sans Thai"`, sample))), new Promise((r) => setTimeout(r, 4000))]);
-    } catch {}
+    } catch { /* fonts not ready: draw with what we have */ }
     let photo = null;
     if (m?.photo) {
       if (!photoData.has(m.id)) photoData.set(m.id, fetch(`${API}/photos/${encodeURIComponent(m.id)}?key=${FIREBASE.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => d?.fields?.data?.stringValue || null).catch(() => null));
@@ -113,7 +114,7 @@
       const box = document.createElement("div"); box.className = "card-preview"; box.id = "gcPreview";
       box.innerHTML = `<img src="${url}" alt="${T("การ์ดศุกร์นี้ฉันไป", "I'm in this Friday card")}"><div class="row">${canShare ? `<button id="gcShare">${T("แชร์ไป IG / FB / LINE", "Share to IG / FB / LINE")}</button>` : ""}<a href="${url}" download="badman-im-in.png">${T("ดาวน์โหลดรูป", "Download image")}</a><button id="gcClose">${T("ปิด", "Close")}</button></div><small>${T("ลงสตอรี่แล้วแท็กเพื่อนที่อยากชวนมาตีด้วยกัน", "Post it to your story and tag the friends you want to bring")}</small>`;
       box.addEventListener("click", async (e) => {
-        if (e.target.id === "gcShare") { try { await navigator.share({ files: [file], title: "BADMAN BEGIN", text: T("ศุกร์นี้ฉันไปตีแบดที่ BADMAN BEGIN มาด้วยกัน! badmanbegin.github.io/signup", "I'm playing at BADMAN BEGIN this Friday, come along! badmanbegin.github.io/signup") }); } catch {} }
+        if (e.target.id === "gcShare") { try { await navigator.share({ files: [file], title: "BADMAN BEGIN", text: T("ศุกร์นี้ฉันไปตีแบดที่ BADMAN BEGIN มาด้วยกัน! badmanbegin.github.io/signup", "I'm playing at BADMAN BEGIN this Friday, come along! badmanbegin.github.io/signup") }); } catch { /* fonts not ready: draw with what we have */ } }
         else if (e.target.id === "gcClose" || e.target === box) { box.remove(); URL.revokeObjectURL(url); }
       });
       document.body.appendChild(box);
