@@ -853,14 +853,14 @@ $("rDetail").addEventListener("click", async (e) => {
     else if (b.id === "rCopy") {
       const st = standingsOf(selRound, selEntries);
       const lines = [`ก๊วนแบด BADMAN BEGIN • ${thaiDay(selRound.id)}`];
+      let n = 0; // numbered straight through all time slots, so the last number is the night's headcount
       for (const s of st) {
         lines.push("", `มา ${s.time} (${s.used}/${s.cap})`);
-        let n = 0;
         for (const x of s.list.filter((x) => x.state === "ok")) { lines.push(`${++n}. ${x.name}`); for (const g of x.guests || []) lines.push(`${++n}. ${g} (เพื่อน${x.name})`); }
         const w = s.list.filter((x) => x.state === "wait");
         if (w.length) lines.push(`สำรอง: ${w.map((x) => [x.name, ...(x.guests || [])].join(", ")).join(", ")}`);
       }
-      lines.push("", "ลงชื่อ/ยกเลิกได้ที่ https://badmanbegin.github.io/signup/");
+      lines.push("", `รวมทั้งหมด ${n} คน`, "", "ลงชื่อ/ยกเลิกได้ที่ https://badmanbegin.github.io/signup/");
       await navigator.clipboard.writeText(lines.join("\n"));
       toast("คัดลอกรายชื่อแล้ว วางในกลุ่ม LINE ได้เลย");
     } else if (b.dataset.del) {
